@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة إنتاج الصابون الصلب - إستثمارك</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --secondary: #0d9488;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px 10px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            background: #ffffff;
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .brand-sub {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .main-title {
+            color: var(--primary);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        /* Layout Grid */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 880px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--secondary);
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            background-color: #fafafa;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-light);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        /* Manual Refresh Button */
+        .btn-calc {
+            width: 100%;
+            background: var(--primary-light);
+            color: #ffffff;
+            font-weight: 700;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .btn-calc:hover {
+            background: var(--primary);
+        }
+
+        /* Collapsible Section */
+        details {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-top: 15px;
+        }
+
+        summary {
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            outline: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Output Tables & Cards */
+        .results-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .res-highlight {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .res-highlight:last-child {
+            border-bottom: none;
+        }
+
+        .res-label {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .res-value {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.92rem;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Call to Action Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 22px 20px;
+            border-radius: 16px;
+            margin: 25px 0;
+            box-shadow: 0 6px 20px rgba(13, 148, 136, 0.15);
+        }
+
+        .cta-banner h3 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .cta-banner p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #25d366;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .footer-socials a {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .footer-socials a:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .copy-rights {
+            font-weight: 600;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div class="brand-sub">إستثمارك للحلول الاستثمارية الذكية</div>
+        <h1 class="main-title">حاسبة إنتاج الصابون الصلب</h1>
+        <p class="description">أداة هندسية دقيقة لحساب خلطات الإنتاج، ومستلزمات التشغيل، وسعة القوالب الخشبية لتصنيع الصابون البلدي والمُصنع بدقة متناهية وبدون هدر.</p>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="grid-layout">
+        <!-- Input Column -->
+        <div class="col-inputs">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-box"></i>
+                    بيانات الطلبية والإنتاج
+                </div>
+                <div class="form-group">
+                    <label>وزن القطعة المستهدف (جرام):</label>
+                    <input type="number" id="soapWeight" class="form-control" value="180" step="1" oninput="calculate()">
+                </div>
+                <div class="input-row">
+                    <div class="form-group">
+                        <label>الصابون بالكرتونة:</label>
+                        <input type="number" id="soapsPerCarton" class="form-control" value="40" oninput="calculate()">
+                    </div>
+                    <div class="form-group">
+                        <label>عدد الكراتين:</label>
+                        <input type="number" id="cartonsCount" class="form-control" value="40" oninput="calculate()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-ruler-combined"></i>
+                    بيانات القالب الخشبي المعياري
+                </div>
+                <div class="input-row">
+                    <div class="form-group">
+                        <label>طول القالب (سم):</label>
+                        <input type="number" id="moldLength" class="form-control" value="45" step="0.1" oninput="calculate()">
+                    </div>
+                    <div class="form-group">
+                        <label>عرض القالب (سم):</label>
+                        <input type="number" id="moldWidth" class="form-control" value="24" step="0.1" oninput="calculate()">
+                    </div>
+                    <div class="form-group">
+                        <label>ارتفاع القالب (سم):</label>
+                        <input type="number" id="moldHeight" class="form-control" value="3.5" step="0.1" oninput="calculate()">
+                    </div>
+                </div>
+                <div class="input-row" style="margin-top: 10px;">
+                    <div class="form-group">
+                        <label>طول القطعة (سم):</label>
+                        <input type="number" id="soapLen" class="form-control" value="9" step="0.1" oninput="calculate()">
+                    </div>
+                    <div class="form-group">
+                        <label>عرض القطعة (سم):</label>
+                        <input type="number" id="soapWid" class="form-control" value="6" step="0.1" oninput="calculate()">
+                    </div>
+                    <div class="form-group">
+                        <label>كثافة العجينة (جم/سم³):</label>
+                        <input type="number" id="soapDensity" class="form-control" value="0.98" step="0.01" oninput="calculate()">
+                    </div>
+                </div>
+
+                <button class="btn-calc" onclick="calculate()">
+                    <i class="fa-solid fa-rotate"></i> تحديث الحسابات الآن
+                </button>
+            </div>
+
+            <!-- Custom Recipe Settings -->
+            <details>
+                <summary>
+                    <span><i class="fa-solid fa-sliders"></i> إعدادات الخلطة المرجعية (10 كجم زيت)</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </summary>
+                <div style="margin-top: 15px;">
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label>شحم حيواني (كجم):</label>
+                            <input type="number" id="baseTallow" class="form-control" value="7.00" step="0.1" oninput="calculate()">
+                        </div>
+                        <div class="form-group">
+                            <label>زيت مستعمل (كجم):</label>
+                            <input type="number" id="baseOil" class="form-control" value="3.00" step="0.1" oninput="calculate()">
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label>صودا كاوية NaOH (كجم):</label>
+                            <input type="number" id="baseNaoh" class="form-control" value="1.41" step="0.01" oninput="calculate()">
+                        </div>
+                        <div class="form-group">
+                            <label>الماء (لتر):</label>
+                            <input type="number" id="baseWater" class="form-control" value="3.38" step="0.01" oninput="calculate()">
+                        </div>
+                        <div class="form-group">
+                            <label>ملح طعام (كجم):</label>
+                            <input type="number" id="baseSalt" class="form-control" value="0.10" step="0.01" oninput="calculate()">
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Output Column -->
+        <div class="col-outputs">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-calculator"></i>
+                    نتائج الإنتاج والحسابات
+                </div>
+
+                <div class="results-box">
+                    <div class="res-highlight">
+                        <span class="res-label">إجمالي القطع المطلوب:</span>
+                        <span class="res-value" id="outTotalPieces">1,600 قطعة</span>
+                    </div>
+                    <div class="res-highlight">
+                        <span class="res-label">إجمالي وزن الصابون الجاف:</span>
+                        <span class="res-value" id="outTotalWeight">288.00 كجم</span>
+                    </div>
+                    <div class="res-highlight">
+                        <span class="res-label">معامل التكبير (Scaling Factor):</span>
+                        <span class="res-value" id="outScalingFactor">19.34 ضعفاً</span>
+                    </div>
+                </div>
+
+                <!-- Recipe Table -->
+                <h4 style="color: var(--primary); margin-bottom: 8px;">جدول كميات الخلطة للدفعة</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المادة</th>
+                            <th>الكمية المطلوبة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>شحم حيواني (ودك) (70%)</td>
+                            <td id="resTallow">135.39 كجم</td>
+                        </tr>
+                        <tr>
+                            <td>زيت قلي مستعمل (30%)</td>
+                            <td id="resOil">58.03 كجم</td>
+                        </tr>
+                        <tr style="font-weight: 700; background-color: #f8fafc;">
+                            <td>إجمالي الزيوت المطلوبة</td>
+                            <td id="resTotalOils">193.42 كجم</td>
+                        </tr>
+                        <tr>
+                            <td>صودا كاوية (NaOH)</td>
+                            <td id="resNaoh">27.27 كجم</td>
+                        </tr>
+                        <tr>
+                            <td>ماء نقي</td>
+                            <td id="resWater">65.38 لتر</td>
+                        </tr>
+                        <tr>
+                            <td>ملح طعام (مذاب)</td>
+                            <td id="resSalt">1.93 كجم</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mold Operations Table -->
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 8px;">مستلزمات القوالب والتقطيع</h4>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>سعة القالب بالقطع (طبقة واحدة)</td>
+                            <td id="resMoldCap">20 قطعة</td>
+                        </tr>
+                        <tr>
+                            <td>وزن الصابون السائل للقالب الواحد</td>
+                            <td id="resLiquidPerMold">3.70 كجم</td>
+                        </tr>
+                        <tr>
+                            <td>عدد القوالب المطلوبة للكرتونة</td>
+                            <td id="resMoldsPerCarton">2 قالب</td>
+                        </tr>
+                        <tr style="font-weight: 700; background-color: #eff6ff;">
+                            <td>إجمالي عدد القوالب للدفعة الكلية</td>
+                            <td id="resTotalMolds">80 قالباً</td>
+                        </tr>
+                        <tr>
+                            <td>ضبط دليل قطاعة الطول / العرض</td>
+                            <td id="resCutters">9.0 سم / 6.0 سم</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call To Action -->
+    <div class="cta-banner">
+        <h3>للحصول على المواد والأدوات والتدريب والتصاميم الهندسيّة</h3>
+        <p>تواصل معنا عبر الواتساب للحصول على الدعم الفني وتجهيزات الورش الكاملة</p>
+        <a href="https://wa.me/249962411479" target="_blank" class="cta-btn">
+            <i class="fa-brands fa-whatsapp"></i>
+            تواصل عبر الواتساب (0962411479)
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-info">
+            <strong>إستثمارك للحلول الاستثمارية الذكية</strong>
+            <p>إدارة المشاريع الصغيرة والاستثمارات الناشئة والتسويق الذكي</p>
+        </div>
+
+        <div class="footer-socials">
+            <a href="https://wa.me/249962411479" target="_blank" title="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" title="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://fiverr.com/fiverrforever" target="_blank" title="فايفر"><i class="fa-solid fa-globe"></i></a>
+        </div>
+
+        <div class="copy-rights">
+            جميع الحقوق محفوظة &copy; 2026 عصام عبادي - إستثمارك | isamamin@gmail.com | +249962411479
+        </div>
+    </footer>
+</div>
+
+<script>
+    function getVal(id) {
+        const el = document.getElementById(id);
+        if (!el) return 0;
+        const val = parseFloat(el.value);
+        return isNaN(val) ? 0 : val;
+    }
+
+    function calculate() {
+        // Fetch inputs safely
+        const soapWeight = getVal('soapWeight');
+        const soapsPerCarton = getVal('soapsPerCarton');
+        const cartonsCount = getVal('cartonsCount');
+
+        const moldLength = getVal('moldLength');
+        const moldWidth = getVal('moldWidth');
+        const moldHeight = getVal('moldHeight');
+
+        const soapLen = getVal('soapLen');
+        const soapWid = getVal('soapWid');
+        const soapDensity = getVal('soapDensity') || 0.98;
+
+        const baseTallow = getVal('baseTallow');
+        const baseOil = getVal('baseOil');
+        const baseNaoh = getVal('baseNaoh');
+        const baseWater = getVal('baseWater');
+        const baseSalt = getVal('baseSalt');
+
+        // Calculations
+        const totalPieces = soapsPerCarton * cartonsCount;
+        const totalSoapWeightKg = (totalPieces * soapWeight) / 1000;
+        const baseTotalRecipe = baseTallow + baseOil + baseNaoh + baseWater + baseSalt;
+        const scalingFactor = baseTotalRecipe > 0 ? (totalSoapWeightKg / baseTotalRecipe) : 0;
+
+        // Batch Material Quantities
+        const reqTallow = baseTallow * scalingFactor;
+        const reqOil = baseOil * scalingFactor;
+        const reqTotalOils = (baseTallow + baseOil) * scalingFactor;
+        const reqNaoh = baseNaoh * scalingFactor;
+        const reqWater = baseWater * scalingFactor;
+        const reqSalt = baseSalt * scalingFactor;
+
+        // Mold & Cutting Calculations
+        const piecesLen = soapLen > 0 ? Math.floor(moldLength / soapLen) : 0;
+        const piecesWid = soapWid > 0 ? Math.floor(moldWidth / soapWid) : 0;
+        const moldCapacity = piecesLen * piecesWid;
+
+        const moldVolumeCm3 = moldLength * moldWidth * moldHeight;
+        const liquidPerMoldKg = (moldVolumeCm3 * soapDensity) / 1000;
+
+        const moldsPerCarton = moldCapacity > 0 ? (soapsPerCarton / moldCapacity) : 0;
+        const totalMoldsNeeded = moldCapacity > 0 ? (totalPieces / moldCapacity) : 0;
+
+        // Display Outputs
+        document.getElementById('outTotalPieces').innerText = totalPieces.toLocaleString('ar-EG') + ' قطعة';
+        document.getElementById('outTotalWeight').innerText = totalSoapWeightKg.toFixed(2) + ' كجم';
+        document.getElementById('outScalingFactor').innerText = scalingFactor.toFixed(2) + ' ضعفاً';
+
+        document.getElementById('resTallow').innerText = reqTallow.toFixed(2) + ' كجم';
+        document.getElementById('resOil').innerText = reqOil.toFixed(2) + ' كجم';
+        document.getElementById('resTotalOils').innerText = reqTotalOils.toFixed(2) + ' كجم';
+        document.getElementById('resNaoh').innerText = reqNaoh.toFixed(2) + ' كجم';
+        document.getElementById('resWater').innerText = reqWater.toFixed(2) + ' لتر';
+        document.getElementById('resSalt').innerText = reqSalt.toFixed(2) + ' كجم';
+
+        document.getElementById('resMoldCap').innerText = moldCapacity + ' قطعة';
+        document.getElementById('resLiquidPerMold').innerText = liquidPerMoldKg.toFixed(2) + ' كجم';
+        document.getElementById('resMoldsPerCarton').innerText = moldsPerCarton.toFixed(1) + ' قالب';
+        document.getElementById('resTotalMolds').innerText = Math.ceil(totalMoldsNeeded) + ' قالباً';
+        document.getElementById('resCutters').innerText = soapLen.toFixed(1) + ' سم / ' + soapWid.toFixed(1) + ' سم';
+    }
+
+    // Initial Execution on Load
+    window.onload = function() {
+        calculate();
+    };
+</script>
+
+</body>
+</html>
