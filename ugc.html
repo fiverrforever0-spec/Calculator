@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل UGC العملي — إستثمارك</title>
+<meta name="description" content="دليل عملي بالعربي بـ٢٥ ريال لصناعة فيديوهات UGC من البيت، للمغتربين السودانيين في السعودية والخليج.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f7f4ec;--surface:#ffffff;--ink:#16263a;--muted:#5d6978;--teal:#0f5f5f;--teal2:#157a7a;--gold:#c9a227;--line:#e0d9c6;--hero1:#0c1f33;--hero2:#0f5f5f;--onhero:#ffffff;--cta:#25d366;--ctaink:#073b1c;--soft:#efe9d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1722;--surface:#16212f;--ink:#e8eef5;--muted:#a3afbd;--teal:#5fc4c4;--teal2:#7ad6d6;--line:#26364a;--soft:#1b2a3b}}
+:root[data-theme="dark"]{--bg:#0e1722;--surface:#16212f;--ink:#e8eef5;--muted:#a3afbd;--teal:#5fc4c4;--teal2:#7ad6d6;--line:#26364a;--soft:#1b2a3b}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;line-height:1.85;font-size:17px;padding-bottom:84px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(160deg,var(--hero1),var(--hero2));color:var(--onhero);padding:40px 0 44px;border-bottom:4px solid var(--gold)}
+.brand{color:var(--gold);font-weight:800;letter-spacing:1px;font-size:15px}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.4;margin:10px 0 12px;font-weight:800}
+.sub{font-size:18px;color:#e6e1cc;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{border:1px solid rgba(201,162,39,.7);color:#f3e6b0;padding:2px 12px;border-radius:20px;font-size:14px}
+.price{display:flex;align-items:baseline;gap:8px;margin:0 0 14px}
+.price b{font-size:44px;color:var(--gold);line-height:1}
+.price span{color:#d9e2ea}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--cta);color:var(--ctaink);font-weight:800;text-decoration:none;font-size:19px;padding:13px 26px;border-radius:50px;box-shadow:0 6px 18px rgba(0,0,0,.25);min-height:52px}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal);box-shadow:none;font-size:16px}
+.note{font-size:13px;color:#cfd8e0;margin-top:10px}
+section{padding:34px 0 6px}
+h2{font-size:25px;color:var(--teal);margin:0 0 14px;padding-right:12px;border-right:5px solid var(--gold);line-height:1.5}
+.grid{display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card b{color:var(--teal)}
+.get li,.fit li{margin-bottom:6px}
+ul{padding:0 22px 0 0;margin:0}
+ul li::marker{color:var(--gold)}
+.days{display:grid;gap:10px;counter-reset:d}
+.day{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.dn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#0c1f33;font-weight:800;display:flex;align-items:center;justify-content:center}
+.two{display:grid;gap:12px}
+.yes{border-right:5px solid var(--teal2)} .no{border-right:5px solid #d9822b}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.faq summary{font-weight:600;cursor:pointer;color:var(--teal)}
+.faq p{margin:8px 0 2px;color:var(--ink)}
+.final{background:linear-gradient(160deg,var(--hero1),var(--hero2));color:var(--onhero);border-radius:18px;padding:26px 20px;text-align:center;margin:30px 0 10px;border-bottom:4px solid var(--gold)}
+.final h2{color:#fff;border:0;padding:0;font-size:26px}
+.quote{font-size:19px;font-weight:600;color:var(--ink);background:var(--soft);border-radius:14px;padding:14px 18px;text-align:center;margin:26px 0 0}
+footer{font-size:13px;color:var(--muted);padding:20px 0 12px;line-height:1.9}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--surface);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:10}
+.bar .t{font-weight:800;color:var(--teal);line-height:1.3;font-size:15px}
+.bar .t small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.bar .btn{font-size:16px;padding:10px 20px;min-height:46px}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}.bar{display:none}body{padding-bottom:0}}
+</style></head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="brand">إستثمارك</div>
+<h1>ابدأ بصناعة فيديوهات UGC من بيتك، بالعربي وخطوة بخطوة</h1>
+<p class="sub">دليل عملي للمغتربين السودانيين في السعودية والخليج: من أول هوك لأول عرض سعر.</p>
+<ul class="chips"><li>٤ أيام</li><li>١٠ سكربتات جاهزة</li><li>قوالب وملفات تتبع</li><li>بدون ظهور وجهك</li></ul>
+<div class="price"><b>٢٥</b><span>ريال سعودي فقط</span></div>
+<a class="btn" href="https://wa.me/249962411479?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%AF%D9%84%D9%8A%D9%84%20UGC%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%20%28%D9%A2%D9%A5%20%D8%B1%D9%8A%D8%A7%D9%84%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.1-1-1.3-1-2.5s.6-1.8.9-2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .4l-.3.4-.3.3c-.1.1-.2.3-.1.5.3.5.8 1.3 1.6 1.9.9.8 1.7 1 2 1.2.2.1.4.1.5-.1l.7-.9c.2-.2.3-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>احصل على الدليل عبر واتساب</a>
+<div class="note">اضغط الزر، وتصلك رسالة جاهزة على واتساب، ونرسل لك طريقة الدفع والتسليم.</div>
+</div></header>
+
+<main class="wrap">
+<section><h2>ماذا ستحصل عليه؟</h2>
+<div class="card"><ul class="get">
+<li><b>منهج ٤ أيام في ٦ وحدات</b> مع تمرين عملي في كل وحدة.</li>
+<li><b>١٠ سكربتات جاهزة</b> في ٥ نيتشات (عناية، مطبخ، أطفال، تقنية، عطور).</li>
+<li><b>قوالب جاهزة:</b> بريف، عرض سعر، اتفاق من ٩ بنود، إيصال، رسائل تسليم وتحصيل.</li>
+<li><b>ردود جاهزة</b> على ٨ اعتراضات يواجهها كل منشئ.</li>
+<li><b>٥ ملفات تتبع</b> وخطة ٣٠ يوم، وورقة غش في صفحة واحدة.</li>
+</ul></div></section>
+
+<section><h2>كيف تمشي الأيام الأربعة؟</h2>
+<div class="days">
+<div class="day"><div class="dn">١</div><div><b>فهم السوق وتجهيز مكانك</b><br>تعرف مين بيدفع ولماذا، وتجهّز ضوء وصوت من البيت.</div></div>
+<div class="day"><div class="dn">٢</div><div><b>السكربت والتصوير والمونتاج</b><br>تكتب هوكاً قوياً وتخرج بـ٣ فيديوهات تجريبية.</div></div>
+<div class="day"><div class="dn">٣</div><div><b>البورتفوليو وإيجاد العملاء</b><br>صفحة أعمال، ٥ رسائل جاهزة، وقائمة علامات تستهدفها.</div></div>
+<div class="day"><div class="dn">٤</div><div><b>التسعير والبريف والاتفاق</b><br>باقتك الأولى وعرض سعر وخطة ٣٠ يوم.</div></div>
+</div></section>
+
+<section><h2>هل الدليل مناسب لك؟</h2>
+<div class="two">
+<div class="card yes"><b>مناسب لو:</b><ul><li>عندك موبايل وساعة يومياً.</li><li>مستعد تنفذ وتتابع، مو بس تقرأ.</li><li>تقبل إن النتائج تختلف من شخص لشخص.</li></ul></div>
+<div class="card no"><b>مو مناسب لو:</b><ul><li>تبي دخلاً مضموناً أو سريعاً.</li><li>ما عندك وقت للتجربة والمتابعة.</li></ul></div>
+</div></section>
+
+<section class="faq"><h2>أسئلة شائعة</h2>
+<details><summary>هل لازم أظهر وجهي؟</summary><p>لا. تقدر تصوّر يدك والمنتج وصوتك فقط.</p></details>
+<details><summary>هل أحتاج ترخيصاً؟</summary><p>يختلف حسب الدولة ونوع العمل. الدليل يشرح النقطة وينبّهك لمراجعة القواعد الحالية في بلد إقامتك.</p></details>
+<details><summary>كم يوماً حتى أول دخل؟</summary><p>غالباً بين أسبوعين وستة أسابيع، وقد تطول. هذا تقدير وليس وعداً بدخل.</p></details>
+<details><summary>كيف أدفع وأستلم الدليل؟</summary><p>اضغط زر واتساب، وبنرسل لك طريقة الدفع. بعد التأكيد يصلك الملف (PDF).</p></details>
+</section>
+
+<div class="final">
+<h2>ابدأ الآن بخطوة صغيرة</h2>
+<p>٢٥ ريال تجربة صغيرة، وبعد ١٤ يوم تقرر: تكمل أو تعدّل أو توقف.</p>
+<a class="btn" href="https://wa.me/249962411479?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%AF%D9%84%D9%8A%D9%84%20UGC%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%20%28%D9%A2%D9%A5%20%D8%B1%D9%8A%D8%A7%D9%84%29" target="_blank" rel="noopener">احصل على الدليل عبر واتساب</a>
+<p style="margin:14px 0 0"><a class="btn ghost" style="color:#fff;border-color:#e8d995" href="https://wa.me/249962411479?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%84%D9%8A%D9%84%20UGC%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A1" target="_blank" rel="noopener">عندي سؤال قبل الشراء</a></p>
+</div>
+<div class="quote">ما يميّزك ليس أدواتك، بل صدقك وانضباطك.</div>
+<footer>إستثمارك — حلول وليس مجرد حديد.<br>محتوى تعليمي ولا يضمن دخلاً. الأرقام والمدد تقديرية، وشروط الإقامة والترخيص والإعلانات تختلف بين الدول وتتغير، فراجعها بنفسك قبل التسجيل أو تحصيل أي مبلغ.<br>للتواصل واتساب: <span dir="ltr">+249 96 241 1479</span></footer>
+</main>
+
+<div class="bar"><div class="t">دليل UGC العملي<small>٢٥ ريال فقط</small></div><a class="btn" href="https://wa.me/249962411479?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%AF%D9%84%D9%8A%D9%84%20UGC%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%20%28%D9%A2%D9%A5%20%D8%B1%D9%8A%D8%A7%D9%84%29" target="_blank" rel="noopener">احصل عليه</a></div>
+</body></html>
