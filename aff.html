@@ -232,7 +232,7 @@ var TK=["قرأت وفهمت فكرة UGC","فهمت محتويات الدليل
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function $(i){return document.getElementById(i)}
-var BASE="https://fiverrforever0-spec.github.io/Calculator/ugc.htm";
+var BASE="https://fiverrforever0-spec.github.io/Calculator/ugc.html";
 function LINK(){var v=(g("lk")||"").trim();if(!v)return "[رابط المسوّق]";if(/^https?:/i.test(v))return v;return BASE+"#"+v.replace(/[^A-Za-z0-9-]/g,"")}
 function fill(t){return t.split("{L}").join(LINK())}
 function cp(t,b){var d=function(){var o=b.textContent;b.textContent="تم النسخ ✓";b.classList.add("ok");setTimeout(function(){b.textContent="نسخ";b.classList.remove("ok")},1700)};
